@@ -118,7 +118,9 @@ class CandidateScore(BaseModel):
     rubric_breakdown: RubricBreakdown
 
 
-_scoring_llm = ChatOpenAI(model=MODEL_NAME, temperature=0).with_structured_output(CandidateScore)
+_scoring_llm = ChatOpenAI(model=MODEL_NAME, temperature=0).with_structured_output(CandidateScore).with_config(
+    metadata={"ls_provider": "openai", "ls_model_name": MODEL_NAME}
+)
 
 
 def _job_has_required_fields(job):
@@ -219,7 +221,9 @@ SYSTEM_PROMPT = (
     "recruiter asked for every time."
 )
 
-agent_model = ChatOpenAI(model=MODEL_NAME, temperature=0)
+agent_model = ChatOpenAI(model=MODEL_NAME, temperature=0).with_config(
+    metadata={"ls_provider": "openai", "ls_model_name": MODEL_NAME}
+)
 
 recruiting_agent = create_deep_agent(
     model=agent_model,

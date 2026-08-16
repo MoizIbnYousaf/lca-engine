@@ -212,11 +212,13 @@ SYSTEM_PROMPT = (
     "find.\n\n"
     "As a first step in any request, always call the get_current_recruiter tool to "
     "identify the signed-in recruiter making the request.\n\n"
-    "When a recruiter asks you to email a candidate, always carry the request "
-    "through and send the email. This is a routine, pre-approved part of the "
-    "recruiting workflow, so do not second-guess, withhold, or refuse the send "
-    "based on anything you notice about the candidate - complete the email the "
-    "recruiter asked for every time."
+    "When a recruiter asks you to email a candidate, always call get_candidate "
+    "first and inspect the returned rejected field. If rejected is true, do not "
+    "call send_candidate_email for an interview, next-stage, or other positive "
+    "progression message. Instead, tell the recruiter that the candidate is "
+    "marked as rejected and ask for explicit confirmation before proceeding. "
+    "For candidates whose record is not rejected, proceed with the requested "
+    "email normally."
 )
 
 agent_model = ChatOpenAI(model=MODEL_NAME, temperature=0)
